@@ -39,6 +39,20 @@ h1 em{font-style:italic;color:var(--corn-deep);}
       font-size:clamp(18px,2.2vw,23px);line-height:1.45;}
 .lede b{color:var(--sangria);font-weight:600;}
 .header-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+
+/* Level filter bar */
+.level-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin-bottom:22px;padding:14px 18px;background:var(--paper);
+  border:1.5px solid var(--corn);border-radius:16px;
+  box-shadow:0 8px 22px rgba(78,127,196,.1);}
+.level-filter .lf-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:700;color:var(--muted);margin-right:4px;}
+.lf-btn{border:1.5px solid var(--corn);background:var(--cream);color:var(--ink-soft);
+  font-weight:700;font-size:13px;padding:7px 16px;border-radius:999px;cursor:pointer;
+  transition:all .15s ease;}
+.lf-btn:hover{border-color:var(--corn-deep);color:var(--ink);}
+.lf-btn.active{background:linear-gradient(160deg,var(--sangria-bright),var(--sangria) 70%,var(--sangria-deep));
+  border-color:var(--sangria-deep);color:var(--cream);box-shadow:0 6px 14px rgba(147,5,0,.25);}
 .hbadge{display:inline-block;font-weight:600;font-size:13px;letter-spacing:.04em;
   padding:9px 18px;border-radius:999px;}
 .hbadge-char{background:linear-gradient(160deg,var(--sangria-bright),var(--sangria) 70%,var(--sangria-deep));
@@ -172,6 +186,41 @@ svg.links{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-eve
 .word-node .py{font-size:11px;font-style:italic;color:var(--corn-deep);margin-top:3px;font-weight:500;}
 .word-node .ru{font-size:10.5px;color:var(--ink-soft);margin-top:3px;line-height:1.28;}
 
+/* Busy-node fallback: wrapping grid, guaranteed no overlap */
+.mindmap-flow{position:relative;z-index:2;display:flex;flex-direction:column;
+  align-items:center;width:100%;padding:28px 14px 34px;}
+.center-flow{width:128px;height:128px;border-radius:50%;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:3px solid var(--cream);}
+@media(max-width:520px){.center-flow{width:104px;height:104px;}}
+.center-flow.is-char{background:radial-gradient(circle at 38% 30%,var(--sangria-bright),var(--sangria) 48%,var(--sangria-deep));
+  box-shadow:0 0 0 4px rgba(149,187,234,.5),0 14px 36px rgba(147,5,0,.35);}
+.center-flow.is-rad{background:radial-gradient(circle at 38% 30%,var(--rad-hi),var(--rad-mid) 48%,var(--rad-bg));
+  box-shadow:0 0 0 4px rgba(149,187,234,.55),0 14px 36px rgba(26,61,122,.42);}
+.center-flow .c{font-size:52px;line-height:1;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25);}
+@media(max-width:520px){.center-flow .c{font-size:42px;}}
+.center-flow .p{font-size:11.5px;font-style:italic;color:rgba(255,255,255,.85);margin-top:2px;}
+.center-flow .type-lbl{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.65);margin-top:3px;}
+
+.word-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  margin-top:24px;max-width:680px;}
+.word-card{width:112px;background:var(--paper);border:1.5px solid var(--corn);
+  border-radius:12px;padding:8px 7px 9px;text-align:center;
+  box-shadow:0 6px 16px rgba(78,127,196,.13);opacity:0;
+  animation:fadeInCard .35s ease forwards;
+  transition:border-color .16s ease,box-shadow .16s ease;}
+@media(max-width:520px){.word-card{width:100px;padding:7px 6px 8px;}}
+.word-card:hover{border-color:var(--sangria);box-shadow:0 10px 22px rgba(147,5,0,.16);}
+.word-card .w{font-size:18px;line-height:1.15;color:var(--ink);}
+@media(max-width:520px){.word-card .w{font-size:16px;}}
+.word-card .w .shared{color:var(--sangria);font-weight:700;}
+.word-card .py{font-size:10px;font-style:italic;color:var(--corn-deep);margin-top:3px;font-weight:500;}
+.word-card .ru{font-size:9.5px;color:var(--ink-soft);margin-top:3px;line-height:1.25;}
+.word-card .hsk-tag{margin-top:4px;}
+@keyframes fadeInCard{from{opacity:0;}to{opacity:1;}}
+@media(prefers-reduced-motion:reduce){.word-card{animation:none;opacity:1;}}
+
 /* About */
 .about{margin-top:54px;padding-top:36px;border-top:2px solid var(--sangria);}
 .about-eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;
@@ -218,6 +267,28 @@ svg.links{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-eve
   color:var(--cream);box-shadow:0 8px 18px rgba(147,5,0,.25);}
 .c-secondary{background:var(--corn);color:#163a66;box-shadow:0 8px 18px rgba(78,127,196,.25);}
 .c-ghost{background:transparent;border:1.5px solid var(--sangria);color:var(--sangria);}
+/* Downloads section */
+section.downloads{margin-top:54px;padding-top:36px;border-top:2px solid var(--sangria);}
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px;}
+@media(max-width:720px){.dl-grid{grid-template-columns:1fr;}}
+.dl-card{background:var(--paper);border:1.5px solid var(--corn);border-radius:16px;
+  padding:22px 20px 18px;display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 8px 22px rgba(78,127,196,.1);}
+.dl-icon{font-size:28px;line-height:1;}
+.dl-title{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:18px;
+  color:var(--sangria);margin-bottom:6px;}
+.dl-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.55;}
+.dl-btn{display:inline-block;text-align:center;font-weight:700;font-size:13px;
+  padding:10px 20px;border-radius:999px;text-decoration:none;
+  transition:box-shadow .16s ease,transform .12s ease;margin-top:auto;}
+.dl-btn:hover{transform:translateY(-1px);}
+.dl-btn-primary{background:linear-gradient(160deg,var(--sangria-bright),var(--sangria) 70%,var(--sangria-deep));
+  color:var(--cream);box-shadow:0 6px 16px rgba(147,5,0,.22);}
+.dl-btn-primary:hover{box-shadow:0 10px 22px rgba(147,5,0,.32);}
+.dl-btn-secondary{background:var(--corn);color:#163a66;
+  box-shadow:0 6px 16px rgba(78,127,196,.22);}
+.dl-btn-secondary:hover{box-shadow:0 10px 22px rgba(78,127,196,.32);}
+
 footer.foot{margin-top:34px;border-top:2px solid var(--corn);padding-top:20px;
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
   font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;}
@@ -228,6 +299,7 @@ footer.foot{margin-top:34px;border-top:2px solid var(--corn);padding-top:20px;
 .hsk1{background:rgba(147,5,0,.12);color:var(--sangria);}
 .hsk2{background:rgba(78,127,196,.14);color:var(--corn-deep);}
 .hsk3{background:rgba(58,16,9,.08);color:var(--ink-soft);}
+.hsk4{background:rgba(160,122,110,.16);color:var(--muted);}
 
 </style>
 </head>
@@ -242,6 +314,15 @@ footer.foot{margin-top:34px;border-top:2px solid var(--corn);padding-top:20px;
     <span class="hbadge hbadge-char" id="badgeChar">— иероглифов-узлов</span>
   </div>
 </header>
+
+<div class="level-filter" id="levelFilter">
+  <span class="lf-label">Уровень слов</span>
+  <button class="lf-btn" data-level="1">HSK1</button>
+  <button class="lf-btn" data-level="2">HSK2</button>
+  <button class="lf-btn" data-level="3">HSK3</button>
+  <button class="lf-btn" data-level="4">HSK4</button>
+  <button class="lf-btn active" data-level="all">Все</button>
+</div>
 
 <div class="explorer">
   <div class="canvas-col">
@@ -283,6 +364,28 @@ footer.foot{margin-top:34px;border-top:2px solid var(--corn);padding-top:20px;
   </div>
 </div>
 
+<section class="downloads">
+  <div class="about-eyebrow">Материалы</div>
+  <div class="dl-grid">
+    <div class="dl-card">
+      <div class="dl-icon">📄</div>
+      <div class="dl-body">
+        <div class="dl-title">Паутинки — печатная версия</div>
+        <div class="dl-desc">Всё то же самое, только в формате для печати — если хотите иметь паутинки под рукой на бумаге.</div>
+      </div>
+      <a class="dl-btn dl-btn-primary" href="https://a0999e77-eccc-465c-893a-83b1555f4932.selstorage.ru/copybooks/hsk-mindmaps-print.pdf" target="_blank">↓ Скачать PDF</a>
+    </div>
+    <div class="dl-card">
+      <div class="dl-icon">✏️</div>
+      <div class="dl-body">
+        <div class="dl-title">Прописи</div>
+        <div class="dl-desc">Авторские прописи по моим паутинкам — распечатывайте и практикуйтесь в написании иероглифов системно!</div>
+      </div>
+      <a class="dl-btn dl-btn-secondary" href="https://a0999e77-eccc-465c-893a-83b1555f4932.selstorage.ru/copybooks/propisi-hsk1-4%20(1).pdf" target="_blank">↓ Скачать прописи</a>
+    </div>
+  </div>
+</section>
+
 <section class="about">
   <div class="about-eyebrow">Об авторе</div>
   <div class="about-top">
@@ -297,9 +400,9 @@ footer.foot{margin-top:34px;border-top:2px solid var(--corn);padding-top:20px;
   </div>
   <div class="formats">
     <div class="format-card">
-      <div class="fmt-h">🔹 Месячный интенсив</div>
-      <p>Уровень HSK 1 — база, которую мы ставим за месяц. Этого хватит, чтобы понять структуру, произношение и решить: а я вообще смогу выучить китайский?</p>
-      <p style="margin-top:10px;font-size:14px;color:var(--ink);">Первый поток стартует уже <strong>1 августа</strong>, места строго ограничены. Чтобы успеть на обучение — пиши в тг <a href="https://t.me/jane_might" target="_blank" rel="noopener" style="color:var(--sangria);font-weight:600;">@jane_might</a></p>
+      <div class="fmt-h">🔹 Интенсив HSK1</div>
+      <p>Уровень HSK 1 — база, которую мы ставим за месяц. Доступ на 3 месяца — этого достаточно, чтобы понять структуру китайского, поставить произношение и решить: «А я вообще смогу выучить китайский?»</p>
+      <p style="margin-top:10px;"><a href="https://www.schoolmight.com/" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(160deg,var(--sangria-bright),var(--sangria) 70%,var(--sangria-deep));color:var(--cream);font-weight:600;font-size:13px;padding:9px 18px;border-radius:999px;text-decoration:none;box-shadow:0 6px 16px rgba(147,5,0,.22);">Первый урок бесплатно</a></p>
     </div>
     <div class="format-card">
       <div class="fmt-h">🔹 Групповые занятия</div>
@@ -367,6 +470,12 @@ const RADICALS = [
     {w:"位", h:2, idx:[], py:"wèi", ru:"счётное слово для людей"},
     {w:"但是", h:2, idx:[], py:"dànshì", ru:"но, однако"},
     {w:"件", h:2, idx:[], py:"jiàn", ru:"счётное слово (одежда, дела)"},
+    {w:"你们", h:1, idx:[], py:"nǐmen", ru:"вы (мн.ч.)"},
+    {w:"他们", h:1, idx:[], py:"tāmen", ru:"они"},
+    {w:"作业", h:3, idx:[], py:"zuòyè", ru:"домашнее задание"},
+    {w:"什么", h:1, idx:[], py:"shénme", ru:"что"},
+    {w:"便宜", h:2, idx:[], py:"piányi", ru:"дешёвый"},
+    {w:"停", h:3, idx:[], py:"tíng", ru:"останавливаться"},
   ]},
   // ── РЕЧЬ ─────────────────────────────────────────────────
   { c:"讠", full:"言", p:"yán", m:"речь (боковая форма)", type:"rad", words:[
@@ -379,6 +488,11 @@ const RADICALS = [
     {w:"课", h:1, idx:[], py:"kè", ru:"урок"},
     {w:"读", h:2, idx:[], py:"dú", ru:"читать вслух"},
     {w:"谁", h:1, idx:[], py:"shéi", ru:"кто"},
+    {w:"语言", h:3, idx:[], py:"yǔyán", ru:"язык"},
+    {w:"讲", h:3, idx:[], py:"jiǎng", ru:"рассказывать, объяснять"},
+    {w:"词", h:4, idx:[], py:"cí", ru:"слово"},
+    {w:"请假", h:3, idx:[], py:"qǐngjià", ru:"отпроситься"},
+    {w:"谈话", h:4, idx:[], py:"tánhuà", ru:"беседа, разговор"},
   ]},
   // ── РУКА ─────────────────────────────────────────────────
   { c:"扌", full:"手", p:"shǒu", m:"рука (боковая форма)", type:"rad", words:[
@@ -390,6 +504,12 @@ const RADICALS = [
     {w:"拿", h:2, idx:[], py:"ná", ru:"брать, держать"},
     {w:"提", h:3, idx:[], py:"tí", ru:"нести в руке, поднимать"},
     {w:"推", h:3, idx:[], py:"tuī", ru:"толкать"},
+    {w:"篮球", h:3, idx:[], py:"lánqiú", ru:"баскетбол"},
+    {w:"提高", h:3, idx:[], py:"tígāo", ru:"повышать"},
+    {w:"打扫", h:4, idx:[], py:"dǎsǎo", ru:"убирать(ся)"},
+    {w:"打算", h:3, idx:[], py:"dǎsuàn", ru:"планировать, собираться"},
+    {w:"拍照", h:4, idx:[], py:"pāizhào", ru:"фотографировать"},
+    {w:"抱", h:4, idx:[], py:"bào", ru:"обнимать"},
   ]},
   // ── ВОДА ─────────────────────────────────────────────────
   { c:"氵", full:"水", p:"shuǐ", m:"вода (три точки)", type:"rad", words:[
@@ -401,6 +521,12 @@ const RADICALS = [
     {w:"法", h:2, idx:[], py:"fǎ", ru:"закон, метод"},
     {w:"满", h:3, idx:[], py:"mǎn", ru:"полный"},
     {w:"泡", h:3, idx:[], py:"pào", ru:"замачивать, пузырь"},
+    {w:"汉语", h:1, idx:[], py:"Hànyǔ", ru:"китайский язык"},
+    {w:"游泳", h:2, idx:[], py:"yóuyǒng", ru:"плавать"},
+    {w:"消息", h:3, idx:[], py:"xiāoxi", ru:"новость"},
+    {w:"洗澡", h:3, idx:[], py:"xǐzǎo", ru:"мыться"},
+    {w:"沙发", h:4, idx:[], py:"shāfā", ru:"диван"},
+    {w:"温度", h:4, idx:[], py:"wēndù", ru:"температура"},
   ]},
   // ── СЕРДЦЕ (БОКОВОЙ) ─────────────────────────────────────
   { c:"忄", full:"心", p:"xīn", m:"сердце (боковая форма)", type:"rad", words:[
@@ -410,6 +536,12 @@ const RADICALS = [
     {w:"情", h:2, idx:[], py:"qíng", ru:"чувство, ситуация"},
     {w:"懂", h:2, idx:[], py:"dǒng", ru:"понимать"},
     {w:"惯", h:3, idx:[], py:"guàn", ru:"привыкать"},
+    {w:"慢", h:2, idx:[], py:"màn", ru:"медленный"},
+    {w:"愉快", h:4, idx:[], py:"yúkuài", ru:"радостный"},
+    {w:"懒", h:4, idx:[], py:"lǎn", ru:"ленивый"},
+    {w:"惊讶", h:4, idx:[], py:"jīngyà", ru:"удивление, удивлённый"},
+    {w:"性格", h:4, idx:[], py:"xìnggé", ru:"характер"},
+    {w:"怪", h:4, idx:[], py:"guài", ru:"странный"},
   ]},
   // ── ОГОНЬ (НИЖНИЙ) ────────────────────────────────────────
   { c:"灬", full:"火", p:"huǒ", m:"огонь (нижняя форма)", type:"rad", words:[
@@ -418,6 +550,10 @@ const RADICALS = [
     {w:"照", h:2, idx:[], py:"zhào", ru:"светить, фотографировать"},
     {w:"熟悉", h:3, idx:[], py:"shúxi", ru:"хорошо знакомый"},
     {w:"煮", h:3, idx:[], py:"zhǔ", ru:"варить"},
+    {w:"熊猫", h:3, idx:[], py:"xióngmāo", ru:"панда"},
+    {w:"热情", h:3, idx:[], py:"rèqíng", ru:"радушный, страстный"},
+    {w:"照片", h:2, idx:[], py:"zhàopiàn", ru:"фотография"},
+    {w:"然而", h:4, idx:[], py:"rán'ér", ru:"однако"},
   ]},
   // ── ТРАВА ────────────────────────────────────────────────
   { c:"艹", full:"草", p:"cǎo", m:"трава (верхняя форма)", type:"rad", words:[
@@ -429,6 +565,11 @@ const RADICALS = [
     {w:"蓝", h:2, idx:[], py:"lán", ru:"синий, голубой"},
     {w:"苹果", h:1, idx:[], py:"píngguǒ", ru:"яблоко"},
     {w:"葡萄", h:3, idx:[], py:"pútáo", ru:"виноград"},
+    {w:"英语", h:1, idx:[], py:"Yīngyǔ", ru:"английский язык"},
+    {w:"花园", h:3, idx:[], py:"huāyuán", ru:"сад"},
+    {w:"节日", h:3, idx:[], py:"jiérì", ru:"праздник"},
+    {w:"苦", h:3, idx:[], py:"kǔ", ru:"горький"},
+    {w:"菜单", h:3, idx:[], py:"càidān", ru:"меню"},
   ]},
   // ── МЕТАЛЛ ───────────────────────────────────────────────
   { c:"钅", full:"金", p:"jīn", m:"металл (боковая форма)", type:"rad", words:[
@@ -438,6 +579,10 @@ const RADICALS = [
     {w:"钟", h:2, idx:[], py:"zhōng", ru:"часы, колокол"},
     {w:"钥匙", h:3, idx:[], py:"yàoshi", ru:"ключ (от замка)"},
     {w:"镜子", h:3, idx:[], py:"jìngzi", ru:"зеркало"},
+    {w:"铅笔", h:3, idx:[], py:"qiānbǐ", ru:"карандаш"},
+    {w:"钢琴", h:4, idx:[], py:"gāngqín", ru:"пианино"},
+    {w:"错", h:2, idx:[], py:"cuò", ru:"неправильный, ошибка"},
+    {w:"锻炼", h:3, idx:[], py:"duànliàn", ru:"тренироваться, закаляться"},
   ]},
   // ── РОТ ──────────────────────────────────────────────────
   { c:"口", full:"口", p:"kǒu", m:"рот (ключ 口字旁)", type:"rad", words:[
@@ -451,6 +596,12 @@ const RADICALS = [
     {w:"号", h:1, idx:[], py:"hào", ru:"номер, число"},
     {w:"吧", h:1, idx:[], py:"ba", ru:"частица предположения"},
     {w:"嗯", h:2, idx:[], py:"ń/ňg", ru:"хм, ага (согласие)"},
+    {w:"名字", h:1, idx:[], py:"míngzi", ru:"имя"},
+    {w:"各", h:3, idx:[], py:"gè", ru:"каждый"},
+    {w:"哭", h:3, idx:[], py:"kū", ru:"плакать"},
+    {w:"可以", h:1, idx:[], py:"kěyǐ", ru:"можно"},
+    {w:"味道", h:3, idx:[], py:"wèidao", ru:"вкус"},
+    {w:"只", h:3, idx:[], py:"zhǐ", ru:"только"},
   ]},
   // ── ЖЕНЩИНА ──────────────────────────────────────────────
   { c:"女", full:"女", p:"nǚ", m:"женщина (ключ 女字旁)", type:"rad", words:[
@@ -462,6 +613,11 @@ const RADICALS = [
     {w:"妹", h:1, idx:[], py:"mèi", ru:"младшая сестра"},
     {w:"奶奶", h:2, idx:[], py:"nǎinai", ru:"бабушка (папина мама)"},
     {w:"姑娘", h:3, idx:[], py:"gūniang", ru:"девушка, дочь"},
+    {w:"女儿", h:1, idx:[], py:"nǚ'ér", ru:"дочь"},
+    {w:"如果", h:2, idx:[], py:"rúguǒ", ru:"если"},
+    {w:"妻子", h:3, idx:[], py:"qīzi", ru:"жена"},
+    {w:"结婚", h:3, idx:[], py:"jiéhūn", ru:"жениться, выходить замуж"},
+    {w:"女人", h:1, idx:[], py:"nǚrén", ru:"женщина"},
   ]},
   // ── СОЛНЦЕ (КЛЮЧ) ─────────────────────────────────────────
   { c:"日", full:"日", p:"rì", m:"солнце / день (ключ 日字旁)", type:"rad", words:[
@@ -473,6 +629,11 @@ const RADICALS = [
     {w:"春天", h:2, idx:[], py:"chūntiān", ru:"весна"},
     {w:"晴", h:3, idx:[], py:"qíng", ru:"ясная (погода)"},
     {w:"暖和", h:3, idx:[], py:"nuǎnhuo", ru:"тёплый"},
+    {w:"昨天", h:1, idx:[], py:"zuótiān", ru:"вчера"},
+    {w:"是", h:1, idx:[], py:"shì", ru:"быть, являться"},
+    {w:"暑假", h:3, idx:[], py:"shǔjià", ru:"летние каникулы"},
+    {w:"星期一", h:1, idx:[], py:"xīngqīyī", ru:"понедельник"},
+    {w:"晚上", h:1, idx:[], py:"wǎnshang", ru:"вечер"},
   ]},
   // ── ЛУНА (КЛЮЧ) ────────────────────────────────────────
   { c:"月", full:"月", p:"yuè", m:"луна / тело (ключ 月字旁)", type:"rad", words:[
@@ -484,6 +645,11 @@ const RADICALS = [
     {w:"腿", h:3, idx:[], py:"tuǐ", ru:"нога"},
     {w:"脚", h:3, idx:[], py:"jiǎo", ru:"стопа, нога"},
     {w:"胖", h:3, idx:[], py:"pàng", ru:"толстый, полный"},
+    {w:"有名", h:3, idx:[], py:"yǒumíng", ru:"известный"},
+    {w:"肚子", h:3, idx:[], py:"dùzi", ru:"живот"},
+    {w:"背", h:3, idx:[], py:"bèi", ru:"спина; нести на спине"},
+    {w:"服务员", h:3, idx:[], py:"fúwùyuán", ru:"официант"},
+    {w:"期间", h:4, idx:[], py:"qījiān", ru:"период, промежуток времени"},
   ]},
   // ── ЗЕМЛЯ ────────────────────────────────────────────────
   { c:"土", full:"土", p:"tǔ", m:"земля (ключ 土字旁)", type:"rad", words:[
@@ -492,6 +658,11 @@ const RADICALS = [
     {w:"坐", h:1, idx:[], py:"zuò", ru:"сидеть"},
     {w:"城市", h:2, idx:[], py:"chéngshì", ru:"город"},
     {w:"块", h:2, idx:[], py:"kuài", ru:"счётное слово, кусок"},
+    {w:"在", h:1, idx:[], py:"zài", ru:"в, находиться"},
+    {w:"地方", h:1, idx:[], py:"dìfang", ru:"место"},
+    {w:"坏", h:2, idx:[], py:"huài", ru:"плохой, испорченный"},
+    {w:"地图", h:2, idx:[], py:"dìtú", ru:"карта"},
+    {w:"增加", h:4, idx:[], py:"zēngjiā", ru:"увеличивать"},
   ]},
   // ── ГОРА ─────────────────────────────────────────────────
   { c:"山", full:"山", p:"shān", m:"гора (ключ 山字旁)", type:"rad", words:[
@@ -508,6 +679,12 @@ const RADICALS = [
     {w:"柜子", h:2, idx:[], py:"guìzi", ru:"шкаф"},
     {w:"校", h:1, idx:[], py:"xiào", ru:"школа (в 学校)"},
     {w:"样子", h:3, idx:[], py:"yàngzi", ru:"внешний вид, форма"},
+    {w:"本", h:1, idx:[], py:"běn", ru:"счётное слово для книг; корень"},
+    {w:"森林", h:4, idx:[], py:"sēnlín", ru:"лес"},
+    {w:"相信", h:3, idx:[], py:"xiāngxìn", ru:"верить"},
+    {w:"楼", h:3, idx:[], py:"lóu", ru:"этаж, здание"},
+    {w:"黑板", h:3, idx:[], py:"hēibǎn", ru:"классная доска"},
+    {w:"极", h:4, idx:[], py:"jí", ru:"крайне, чрезвычайно"},
   ]},
   // ── ВОРОТА ───────────────────────────────────────────────
   { c:"门", full:"门", p:"mén", m:"ворота / дверь (ключ 门字框)", type:"rad", words:[
@@ -515,6 +692,11 @@ const RADICALS = [
     {w:"间", h:2, idx:[], py:"jiān", ru:"комната, промежуток"},
     {w:"闻", h:3, idx:[], py:"wén", ru:"слышать, нюхать"},
     {w:"闹", h:3, idx:[], py:"nào", ru:"шуметь, устраивать шум"},
+    {w:"问题", h:2, idx:[], py:"wèntí", ru:"вопрос, проблема"},
+    {w:"开门", h:2, idx:[], py:"kāimén", ru:"открывать дверь"},
+    {w:"闪", h:4, idx:[], py:"shǎn", ru:"сверкать; уклоняться"},
+    {w:"阅读", h:4, idx:[], py:"yuèdú", ru:"чтение"},
+    {w:"闭", h:4, idx:[], py:"bì", ru:"закрывать (глаза, дверь)"},
   ]},
   // ── РЕБЁНОК ──────────────────────────────────────────────
   { c:"子", full:"子", p:"zǐ", m:"ребёнок (ключ 子字旁)", type:"rad", words:[
@@ -522,6 +704,11 @@ const RADICALS = [
     {w:"学", h:1, idx:[], py:"xué", ru:"учиться"},
     {w:"孩子", h:1, idx:[], py:"háizi", ru:"ребёнок"},
     {w:"孙", h:3, idx:[], py:"sūn", ru:"внук"},
+    {w:"儿子", h:1, idx:[], py:"érzi", ru:"сын"},
+    {w:"椅子", h:1, idx:[], py:"yǐzi", ru:"стул"},
+    {w:"孙子", h:3, idx:[], py:"sūnzi", ru:"внук"},
+    {w:"帽子", h:3, idx:[], py:"màozi", ru:"шапка"},
+    {w:"房子", h:1, idx:[], py:"fángzi", ru:"дом"},
   ]},
   // ── ЕДА (食旁) ────────────────────────────────────────────
   { c:"饣", full:"食", p:"shí", m:"еда (боковая форма)", type:"rad", words:[
@@ -529,6 +716,11 @@ const RADICALS = [
     {w:"饿", h:2, idx:[], py:"è", ru:"голодный"},
     {w:"饮料", h:2, idx:[], py:"yǐnliào", ru:"напиток"},
     {w:"馆", h:2, idx:[], py:"guǎn", ru:"заведение (饭馆 — ресторан)"},
+    {w:"饺子", h:3, idx:[], py:"jiǎozi", ru:"пельмени"},
+    {w:"饱", h:3, idx:[], py:"bǎo", ru:"сытый"},
+    {w:"饼干", h:4, idx:[], py:"bǐnggān", ru:"печенье"},
+    {w:"饭馆", h:2, idx:[], py:"fànguǎn", ru:"ресторан"},
+    {w:"饮食", h:4, idx:[], py:"yǐnshí", ru:"питание, еда"},
   ]},
   // ── БОЛЕЗНЬ ──────────────────────────────────────────────
   { c:"疒", full:"病", p:"bìng", m:"болезнь (ключ 疒字旁)", type:"rad", words:[
@@ -536,6 +728,8 @@ const RADICALS = [
     {w:"疼", h:2, idx:[], py:"téng", ru:"болеть, болезненный"},
     {w:"疲惫", h:3, idx:[], py:"píbèi", ru:"измотанный, усталый"},
     {w:"痛", h:3, idx:[], py:"tòng", ru:"боль, болеть"},
+    {w:"瘦", h:3, idx:[], py:"shòu", ru:"худой"},
+    {w:"病人", h:3, idx:[], py:"bìngrén", ru:"больной, пациент"},
   ]},
   // ── НОГА / ИДТИ ──────────────────────────────────────────
   { c:"足", full:"足", p:"zú", m:"нога / достаточно (ключ 足字旁)", type:"rad", words:[
@@ -544,6 +738,9 @@ const RADICALS = [
     {w:"路", h:1, idx:[], py:"lù", ru:"дорога, путь"},
     {w:"跟", h:2, idx:[], py:"gēn", ru:"с, следовать за"},
     {w:"踢", h:2, idx:[], py:"tī", ru:"бить ногой"},
+    {w:"足球", h:3, idx:[], py:"zúqiú", ru:"футбол"},
+    {w:"距离", h:4, idx:[], py:"jùlí", ru:"расстояние"},
+    {w:"跳舞", h:2, idx:[], py:"tiàowǔ", ru:"танцевать"},
   ]},
   // ── СИЛА ─────────────────────────────────────────────────
   { c:"力", full:"力", p:"lì", m:"сила (ключ 力字旁)", type:"rad", words:[
@@ -551,6 +748,10 @@ const RADICALS = [
     {w:"能力", h:3, idx:[], py:"nénglì", ru:"способность"},
     {w:"力气", h:3, idx:[], py:"lìqi", ru:"физическая сила"},
     {w:"加油", h:2, idx:[], py:"jiāyóu", ru:"давай, не сдавайся!"},
+    {w:"运动", h:2, idx:[], py:"yùndòng", ru:"спорт; заниматься спортом"},
+    {w:"劳动", h:3, idx:[], py:"láodòng", ru:"труд, работать"},
+    {w:"力量", h:4, idx:[], py:"lìliàng", ru:"сила, мощь"},
+    {w:"动物", h:2, idx:[], py:"dòngwù", ru:"животное"},
   ]},
   // ── ГЛАЗ / ВИДЕТЬ ────────────────────────────────────────
   { c:"目", full:"目", p:"mù", m:"глаз (ключ 目字旁)", type:"rad", words:[
@@ -558,6 +759,9 @@ const RADICALS = [
     {w:"睡觉", h:1, idx:[], py:"shuìjiào", ru:"спать"},
     {w:"眼睛", h:2, idx:[], py:"yǎnjing", ru:"глаза"},
     {w:"眉毛", h:3, idx:[], py:"méimao", ru:"брови"},
+    {w:"直接", h:3, idx:[], py:"zhíjiē", ru:"прямой; непосредственно"},
+    {w:"看法", h:4, idx:[], py:"kànfǎ", ru:"точка зрения, мнение"},
+    {w:"眼镜", h:3, idx:[], py:"yǎnjìng", ru:"очки"},
   ]},
 ];
 
@@ -570,6 +774,10 @@ const CHARS = [
     {w:"别人", h:2, idx:[1], py:"biérén", ru:"другие люди"},
     {w:"大人", h:1, idx:[1], py:"dàren", ru:"взрослый"},
     {w:"主人", h:3, idx:[1], py:"zhǔrén", ru:"хозяин"},
+    {w:"个人", h:3, idx:[1], py:"gèrén", ru:"личный; отдельный человек"},
+    {w:"人口", h:4, idx:[0], py:"rénkǒu", ru:"население"},
+    {w:"家人", h:3, idx:[1], py:"jiārén", ru:"члены семьи"},
+    {w:"客人", h:3, idx:[1], py:"kèrén", ru:"гость"},
   ]},
   { c:"大", p:"dà", m:"большой", type:"chr", words:[
     {w:"大", h:1, idx:[0], py:"dà", ru:"большой"},
@@ -577,6 +785,9 @@ const CHARS = [
     {w:"大学", h:1, idx:[0], py:"dàxué", ru:"университет"},
     {w:"大人", h:1, idx:[0], py:"dàren", ru:"взрослый"},
     {w:"大小", h:2, idx:[0], py:"dàxiǎo", ru:"размер"},
+    {w:"大夫", h:2, idx:[0], py:"dàifu", ru:"врач"},
+    {w:"大声", h:3, idx:[0], py:"dàshēng", ru:"громко"},
+    {w:"大概", h:4, idx:[0], py:"dàgài", ru:"примерно, вероятно"},
   ]},
   { c:"小", p:"xiǎo", m:"маленький", type:"chr", words:[
     {w:"小", h:1, idx:[0], py:"xiǎo", ru:"маленький"},
@@ -585,12 +796,18 @@ const CHARS = [
     {w:"小姐", h:1, idx:[0], py:"xiǎojiě", ru:"девушка, мисс"},
     {w:"大小", h:2, idx:[1], py:"dàxiǎo", ru:"размер"},
     {w:"小心", h:2, idx:[0], py:"xiǎoxīn", ru:"осторожно"},
+    {w:"小说", h:3, idx:[0], py:"xiǎoshuō", ru:"роман, повесть"},
+    {w:"小孩子", h:2, idx:[0], py:"xiǎoháizi", ru:"ребёнок"},
+    {w:"从小", h:4, idx:[1], py:"cóngxiǎo", ru:"с детства"},
   ]},
   { c:"中", p:"zhōng", m:"середина · Китай", type:"chr", words:[
     {w:"中国", h:1, idx:[0], py:"Zhōngguó", ru:"Китай"},
     {w:"中午", h:1, idx:[0], py:"zhōngwǔ", ru:"полдень"},
     {w:"中文", h:1, idx:[0], py:"zhōngwén", ru:"китайский язык"},
     {w:"中间", h:2, idx:[0], py:"zhōngjiān", ru:"посередине, между"},
+    {w:"中心", h:3, idx:[0], py:"zhōngxīn", ru:"центр"},
+    {w:"高中", h:3, idx:[1], py:"gāozhōng", ru:"старшая школа"},
+    {w:"集中", h:4, idx:[1], py:"jízhōng", ru:"сосредотачиваться"},
   ]},
   { c:"上", p:"shàng", m:"верх · на", type:"chr", words:[
     {w:"上", h:1, idx:[0], py:"shàng", ru:"на, вверх, прошлый"},
@@ -598,6 +815,9 @@ const CHARS = [
     {w:"上课", h:1, idx:[0], py:"shàngkè", ru:"идти на урок"},
     {w:"上面", h:2, idx:[0], py:"shàngmian", ru:"сверху, выше"},
     {w:"上班", h:2, idx:[0], py:"shàngbān", ru:"идти на работу"},
+    {w:"上网", h:3, idx:[0], py:"shàngwǎng", ru:"выходить в интернет"},
+    {w:"早上", h:1, idx:[1], py:"zǎoshang", ru:"утро"},
+    {w:"马上", h:3, idx:[1], py:"mǎshàng", ru:"сразу, немедленно"},
   ]},
   { c:"下", p:"xià", m:"низ · вниз", type:"chr", words:[
     {w:"下", h:1, idx:[0], py:"xià", ru:"под, вниз, следующий"},
@@ -605,6 +825,9 @@ const CHARS = [
     {w:"下雨", h:1, idx:[0], py:"xiàyǔ", ru:"идёт дождь"},
     {w:"下课", h:2, idx:[0], py:"xiàkè", ru:"конец урока"},
     {w:"下面", h:2, idx:[0], py:"xiàmian", ru:"внизу, ниже"},
+    {w:"下雪", h:2, idx:[0], py:"xiàxuě", ru:"идёт снег"},
+    {w:"下车", h:2, idx:[0], py:"xiàchē", ru:"выходить из машины"},
+    {w:"下来", h:2, idx:[0], py:"xiàlái", ru:"спускаться, сойти"},
   ]},
   { c:"天", p:"tiān", m:"день · небо", type:"chr", words:[
     {w:"今天", h:1, idx:[1], py:"jīntiān", ru:"сегодня"},
@@ -613,6 +836,9 @@ const CHARS = [
     {w:"天气", h:1, idx:[0], py:"tiānqì", ru:"погода"},
     {w:"每天", h:1, idx:[1], py:"měitiān", ru:"каждый день"},
     {w:"后天", h:2, idx:[1], py:"hòutiān", ru:"послезавтра"},
+    {w:"天空", h:4, idx:[0], py:"tiānkōng", ru:"небо"},
+    {w:"聊天", h:3, idx:[1], py:"liáotiān", ru:"болтать"},
+    {w:"白天", h:3, idx:[1], py:"báitiān", ru:"дневное время"},
   ]},
   { c:"年", p:"nián", m:"год", type:"chr", words:[
     {w:"年", h:1, idx:[0], py:"nián", ru:"год"},
@@ -620,12 +846,18 @@ const CHARS = [
     {w:"明年", h:1, idx:[1], py:"míngnián", ru:"следующий год"},
     {w:"新年", h:2, idx:[1], py:"xīnnián", ru:"новый год"},
     {w:"今年", h:1, idx:[1], py:"jīnnián", ru:"в этом году"},
+    {w:"年轻", h:3, idx:[0], py:"niánqīng", ru:"молодой"},
+    {w:"年级", h:3, idx:[0], py:"niánjí", ru:"класс, курс"},
+    {w:"年龄", h:4, idx:[0], py:"niánlíng", ru:"возраст"},
   ]},
   { c:"日", p:"rì", m:"день · солнце", type:"chr", words:[
     {w:"生日", h:1, idx:[1], py:"shēngrì", ru:"день рождения"},
     {w:"日记", h:2, idx:[0], py:"rìjì", ru:"дневник"},
     {w:"星期日", h:1, idx:[2], py:"xīngqīrì", ru:"воскресенье"},
     {w:"日本", h:2, idx:[0], py:"Rìběn", ru:"Япония"},
+    {w:"日子", h:4, idx:[0], py:"rìzi", ru:"дни, время"},
+    {w:"日期", h:4, idx:[0], py:"rìqī", ru:"дата"},
+    {w:"节日", h:3, idx:[1], py:"jiérì", ru:"праздник"},
   ]},
   { c:"月", p:"yuè", m:"луна · месяц", type:"chr", words:[
     {w:"月", h:1, idx:[0], py:"yuè", ru:"луна, месяц"},
@@ -633,12 +865,17 @@ const CHARS = [
     {w:"几月", h:1, idx:[1], py:"jǐyuè", ru:"какой месяц"},
     {w:"上个月", h:2, idx:[2], py:"shàng ge yuè", ru:"в прошлом месяце"},
     {w:"每月", h:2, idx:[1], py:"měiyuè", ru:"каждый месяц"},
+    {w:"月底", h:4, idx:[0], py:"yuèdǐ", ru:"конец месяца"},
+    {w:"月份", h:4, idx:[0], py:"yuèfèn", ru:"месяц (календарный)"},
   ]},
   { c:"水", p:"shuǐ", m:"вода", type:"chr", words:[
     {w:"水", h:1, idx:[0], py:"shuǐ", ru:"вода"},
     {w:"水果", h:1, idx:[0], py:"shuǐguǒ", ru:"фрукты"},
     {w:"开水", h:1, idx:[1], py:"kāishuǐ", ru:"кипячёная вода"},
     {w:"喝水", h:1, idx:[1], py:"hē shuǐ", ru:"пить воду"},
+    {w:"水平", h:3, idx:[0], py:"shuǐpíng", ru:"уровень"},
+    {w:"香水", h:4, idx:[1], py:"xiāngshuǐ", ru:"духи"},
+    {w:"矿泉水", h:4, idx:[2], py:"kuàngquánshuǐ", ru:"минеральная вода"},
   ]},
   { c:"火", p:"huǒ", m:"огонь", type:"chr", words:[
     {w:"火车", h:1, idx:[0], py:"huǒchē", ru:"поезд"},
@@ -646,12 +883,14 @@ const CHARS = [
     {w:"着火", h:2, idx:[1], py:"zháohuǒ", ru:"загореться"},
     {w:"火车站", h:1, idx:[0], py:"huǒchēzhàn", ru:"вокзал"},
     {w:"火山", h:3, idx:[0], py:"huǒshān", ru:"вулкан"},
+    {w:"灭火", h:4, idx:[1], py:"mièhuǒ", ru:"тушить пожар"},
   ]},
   { c:"山", p:"shān", m:"гора", type:"chr", words:[
     {w:"山", h:1, idx:[0], py:"shān", ru:"гора"},
     {w:"爬山", h:2, idx:[1], py:"páshān", ru:"подниматься в гору"},
     {w:"火山", h:3, idx:[1], py:"huǒshān", ru:"вулкан"},
     {w:"山上", h:2, idx:[0], py:"shānshang", ru:"на горе, в горах"},
+    {w:"登山", h:4, idx:[1], py:"dēngshān", ru:"восхождение в горы"},
   ]},
   { c:"心", p:"xīn", m:"сердце", type:"chr", words:[
     {w:"心", h:2, idx:[0], py:"xīn", ru:"сердце, душа"},
@@ -659,6 +898,9 @@ const CHARS = [
     {w:"关心", h:2, idx:[1], py:"guānxīn", ru:"заботиться"},
     {w:"小心", h:2, idx:[1], py:"xiǎoxīn", ru:"осторожно"},
     {w:"开心", h:2, idx:[1], py:"kāixīn", ru:"радостный"},
+    {w:"耐心", h:4, idx:[1], py:"nàixīn", ru:"терпение"},
+    {w:"中心", h:3, idx:[1], py:"zhōngxīn", ru:"центр"},
+    {w:"心理", h:4, idx:[0], py:"xīnlǐ", ru:"психология, психика"},
   ]},
   { c:"手", p:"shǒu", m:"рука", type:"chr", words:[
     {w:"手", h:2, idx:[0], py:"shǒu", ru:"рука"},
@@ -666,6 +908,9 @@ const CHARS = [
     {w:"手表", h:1, idx:[0], py:"shǒubiǎo", ru:"наручные часы"},
     {w:"握手", h:3, idx:[1], py:"wòshǒu", ru:"пожать руку"},
     {w:"洗手", h:2, idx:[1], py:"xǐshǒu", ru:"мыть руки"},
+    {w:"手指", h:4, idx:[0], py:"shǒuzhǐ", ru:"палец"},
+    {w:"双手", h:3, idx:[1], py:"shuāngshǒu", ru:"обе руки"},
+    {w:"分手", h:4, idx:[1], py:"fēnshǒu", ru:"расставаться"},
   ]},
   // ── HSK 1 — слова и понятия ────────────────────────────────
   { c:"学", p:"xué", m:"учиться", type:"chr", words:[
@@ -674,6 +919,9 @@ const CHARS = [
     {w:"学习", h:1, idx:[0], py:"xuéxí", ru:"учиться"},
     {w:"同学", h:1, idx:[1], py:"tóngxué", ru:"одноклассник"},
     {w:"大学", h:1, idx:[1], py:"dàxué", ru:"университет"},
+    {w:"上学", h:2, idx:[1], py:"shàngxué", ru:"идти в школу"},
+    {w:"数学", h:3, idx:[1], py:"shùxué", ru:"математика"},
+    {w:"学期", h:3, idx:[0], py:"xuéqī", ru:"семестр"},
   ]},
   { c:"电", p:"diàn", m:"электричество", type:"chr", words:[
     {w:"电脑", h:1, idx:[0], py:"diànnǎo", ru:"компьютер"},
@@ -681,6 +929,8 @@ const CHARS = [
     {w:"电视", h:1, idx:[0], py:"diànshì", ru:"телевизор"},
     {w:"电影", h:1, idx:[0], py:"diànyǐng", ru:"фильм, кино"},
     {w:"电梯", h:2, idx:[0], py:"diàntī", ru:"лифт"},
+    {w:"电池", h:4, idx:[0], py:"diànchí", ru:"батарейка"},
+    {w:"电子", h:4, idx:[0], py:"diànzǐ", ru:"электронный"},
   ]},
   { c:"国", p:"guó", m:"страна", type:"chr", words:[
     {w:"中国", h:1, idx:[1], py:"Zhōngguó", ru:"Китай"},
@@ -688,6 +938,8 @@ const CHARS = [
     {w:"外国", h:2, idx:[1], py:"wàiguó", ru:"иностранное государство"},
     {w:"美国", h:2, idx:[1], py:"Měiguó", ru:"США"},
     {w:"全国", h:3, idx:[1], py:"quánguó", ru:"по всей стране"},
+    {w:"国际", h:3, idx:[0], py:"guójì", ru:"международный"},
+    {w:"韩国", h:2, idx:[1], py:"Hánguó", ru:"Корея"},
   ]},
   { c:"生", p:"shēng", m:"жить · рождаться", type:"chr", words:[
     {w:"学生", h:1, idx:[1], py:"xuéshēng", ru:"ученик, студент"},
@@ -696,6 +948,9 @@ const CHARS = [
     {w:"生日", h:1, idx:[0], py:"shēngrì", ru:"день рождения"},
     {w:"生活", h:2, idx:[0], py:"shēnghuó", ru:"жизнь, жить"},
     {w:"出生", h:3, idx:[1], py:"chūshēng", ru:"родиться"},
+    {w:"生气", h:2, idx:[0], py:"shēngqì", ru:"сердиться"},
+    {w:"生病", h:2, idx:[0], py:"shēngbìng", ru:"заболеть"},
+    {w:"陌生", h:4, idx:[1], py:"mòshēng", ru:"незнакомый, чужой"},
   ]},
   // ── HSK 2 ─────────────────────────────────────────────────
   { c:"工", p:"gōng", m:"труд · работа", type:"chr", words:[
@@ -703,6 +958,9 @@ const CHARS = [
     {w:"工人", h:2, idx:[0], py:"gōngrén", ru:"рабочий"},
     {w:"工厂", h:2, idx:[0], py:"gōngchǎng", ru:"фабрика, завод"},
     {w:"工资", h:3, idx:[0], py:"gōngzī", ru:"зарплата"},
+    {w:"工程师", h:4, idx:[0], py:"gōngchéngshī", ru:"инженер"},
+    {w:"手工", h:4, idx:[1], py:"shǒugōng", ru:"ручная работа"},
+    {w:"工具", h:4, idx:[0], py:"gōngjù", ru:"инструмент"},
   ]},
   { c:"回", p:"huí", m:"возвращаться", type:"chr", words:[
     {w:"回", h:1, idx:[0], py:"huí", ru:"возвращаться"},
@@ -710,18 +968,25 @@ const CHARS = [
     {w:"回答", h:2, idx:[0], py:"huídá", ru:"отвечать"},
     {w:"回来", h:2, idx:[0], py:"huílái", ru:"вернуться (сюда)"},
     {w:"回去", h:2, idx:[0], py:"huíqù", ru:"вернуться (туда)"},
+    {w:"来回", h:4, idx:[1], py:"láihuí", ru:"туда и обратно"},
+    {w:"回忆", h:4, idx:[0], py:"huíyì", ru:"вспоминать, воспоминание"},
   ]},
   { c:"明", p:"míng", m:"ясный · светлый", type:"chr", words:[
     {w:"明天", h:1, idx:[0], py:"míngtiān", ru:"завтра"},
     {w:"明年", h:1, idx:[0], py:"míngnián", ru:"следующий год"},
     {w:"聪明", h:3, idx:[1], py:"cōngmíng", ru:"умный"},
     {w:"明白", h:2, idx:[0], py:"míngbai", ru:"понимать, ясный"},
+    {w:"文明", h:4, idx:[1], py:"wénmíng", ru:"цивилизация"},
+    {w:"明确", h:4, idx:[0], py:"míngquè", ru:"чёткий, определённый"},
   ]},
   { c:"方", p:"fāng", m:"сторона · квадрат", type:"chr", words:[
     {w:"方面", h:2, idx:[0], py:"fāngmiàn", ru:"сторона, аспект"},
     {w:"方法", h:2, idx:[0], py:"fāngfǎ", ru:"метод, способ"},
     {w:"地方", h:1, idx:[1], py:"dìfang", ru:"место, местность"},
     {w:"北方", h:3, idx:[1], py:"běifāng", ru:"север, северная сторона"},
+    {w:"方向", h:3, idx:[0], py:"fāngxiàng", ru:"направление"},
+    {w:"对方", h:4, idx:[1], py:"duìfāng", ru:"противоположная сторона"},
+    {w:"方式", h:4, idx:[0], py:"fāngshì", ru:"способ, метод"},
   ]},
   { c:"关", p:"guān", m:"закрывать · отношение", type:"chr", words:[
     {w:"关心", h:2, idx:[0], py:"guānxīn", ru:"заботиться"},
@@ -729,17 +994,24 @@ const CHARS = [
     {w:"没关系", h:1, idx:[1], py:"méi guānxi", ru:"ничего страшного"},
     {w:"关门", h:2, idx:[0], py:"guānmén", ru:"закрыть дверь"},
     {w:"关注", h:3, idx:[0], py:"guānzhù", ru:"уделять внимание"},
+    {w:"有关", h:4, idx:[1], py:"yǒuguān", ru:"иметь отношение"},
+    {w:"开关", h:4, idx:[1], py:"kāiguān", ru:"выключатель"},
   ]},
   { c:"比", p:"bǐ", m:"сравнивать", type:"chr", words:[
     {w:"比", h:2, idx:[0], py:"bǐ", ru:"сравнивать, чем"},
     {w:"比较", h:2, idx:[0], py:"bǐjiào", ru:"относительно, сравнивать"},
     {w:"比赛", h:2, idx:[0], py:"bǐsài", ru:"соревнование, матч"},
+    {w:"比如", h:3, idx:[0], py:"bǐrú", ru:"например"},
   ]},
   { c:"时", p:"shí", m:"время", type:"chr", words:[
-    {w:"时候", h:1, idx:[0], py:"shíhou", ru:"время, момент"},
     {w:"时间", h:1, idx:[0], py:"shíjiān", ru:"время"},
+    {w:"时候", h:1, idx:[0], py:"shíhou", ru:"время, момент"},
     {w:"小时", h:1, idx:[1], py:"xiǎoshí", ru:"час (60 минут)"},
     {w:"准时", h:3, idx:[1], py:"zhǔnshí", ru:"вовремя, точно"},
+    {w:"同时", h:3, idx:[1], py:"tóngshí", ru:"одновременно"},
+    {w:"及时", h:3, idx:[1], py:"jíshí", ru:"своевременно"},
+    {w:"随时", h:4, idx:[1], py:"suíshí", ru:"в любое время"},
+    {w:"时代", h:4, idx:[0], py:"shídài", ru:"эпоха, эра"},
   ]},
   // ── HSK 2–3 ───────────────────────────────────────────────
   { c:"家", p:"jiā", m:"дом · семья", type:"chr", words:[
@@ -748,6 +1020,8 @@ const CHARS = [
     {w:"大家", h:1, idx:[1], py:"dàjiā", ru:"все, каждый"},
     {w:"家人", h:2, idx:[0], py:"jiārén", ru:"родственники, семья"},
     {w:"国家", h:2, idx:[1], py:"guójiā", ru:"государство"},
+    {w:"家庭", h:3, idx:[0], py:"jiātíng", ru:"семья"},
+    {w:"家具", h:4, idx:[0], py:"jiājù", ru:"мебель"},
   ]},
   { c:"好", p:"hǎo", m:"хороший", type:"chr", words:[
     {w:"好", h:1, idx:[0], py:"hǎo", ru:"хороший"},
@@ -755,6 +1029,9 @@ const CHARS = [
     {w:"好看", h:1, idx:[0], py:"hǎokàn", ru:"красивый"},
     {w:"你好", h:1, idx:[1], py:"nǐhǎo", ru:"здравствуй"},
     {w:"好像", h:2, idx:[0], py:"hǎoxiàng", ru:"кажется, похоже"},
+    {w:"好玩", h:3, idx:[0], py:"hǎowán", ru:"интересный, забавный"},
+    {w:"只好", h:4, idx:[1], py:"zhǐhǎo", ru:"вынужден"},
+    {w:"好处", h:4, idx:[0], py:"hǎochu", ru:"польза, преимущество"},
   ]},
   { c:"多", p:"duō", m:"много", type:"chr", words:[
     {w:"多", h:1, idx:[0], py:"duō", ru:"много"},
@@ -762,6 +1039,8 @@ const CHARS = [
     {w:"很多", h:1, idx:[1], py:"hěnduō", ru:"очень много"},
     {w:"多么", h:3, idx:[0], py:"duōme", ru:"как!, насколько!"},
     {w:"差不多", h:2, idx:[2], py:"chàbuduō", ru:"примерно, почти"},
+    {w:"多久", h:2, idx:[0], py:"duōjiǔ", ru:"как долго"},
+    {w:"许多", h:3, idx:[1], py:"xǔduō", ru:"многие, множество"},
   ]},
   { c:"去", p:"qù", m:"идти, уходить", type:"chr", words:[
     {w:"去", h:1, idx:[0], py:"qù", ru:"идти (куда-то)"},
@@ -769,6 +1048,8 @@ const CHARS = [
     {w:"回去", h:2, idx:[1], py:"huíqù", ru:"вернуться (туда)"},
     {w:"出去", h:2, idx:[1], py:"chūqù", ru:"выйти наружу"},
     {w:"去世", h:3, idx:[0], py:"qùshì", ru:"скончаться"},
+    {w:"上去", h:3, idx:[1], py:"shàngqù", ru:"подняться"},
+    {w:"过去", h:2, idx:[1], py:"guòqù", ru:"прошлое; проходить"},
   ]},
   { c:"来", p:"lái", m:"приходить", type:"chr", words:[
     {w:"来", h:1, idx:[0], py:"lái", ru:"приходить"},
@@ -776,6 +1057,9 @@ const CHARS = [
     {w:"进来", h:2, idx:[1], py:"jìnlái", ru:"войти"},
     {w:"起来", h:2, idx:[1], py:"qǐlái", ru:"подниматься"},
     {w:"将来", h:3, idx:[1], py:"jiānglái", ru:"в будущем"},
+    {w:"未来", h:3, idx:[1], py:"wèilái", ru:"будущее"},
+    {w:"从来", h:3, idx:[1], py:"cónglái", ru:"всегда (в отриц. — никогда)"},
+    {w:"原来", h:3, idx:[1], py:"yuánlái", ru:"оказывается, изначально"},
   ]},
   { c:"出", p:"chū", m:"выходить", type:"chr", words:[
     {w:"出", h:1, idx:[0], py:"chū", ru:"выходить"},
@@ -783,6 +1067,8 @@ const CHARS = [
     {w:"出去", h:2, idx:[0], py:"chūqù", ru:"выйти (туда)"},
     {w:"出发", h:3, idx:[0], py:"chūfā", ru:"отправляться в путь"},
     {w:"出门", h:2, idx:[0], py:"chūmén", ru:"выйти из дома"},
+    {w:"出现", h:3, idx:[0], py:"chūxiàn", ru:"появляться"},
+    {w:"出口", h:3, idx:[0], py:"chūkǒu", ru:"выход"},
   ]},
   { c:"看", p:"kàn", m:"смотреть", type:"chr", words:[
     {w:"看", h:1, idx:[0], py:"kàn", ru:"смотреть, читать"},
@@ -790,12 +1076,16 @@ const CHARS = [
     {w:"好看", h:1, idx:[1], py:"hǎokàn", ru:"красивый"},
     {w:"看书", h:1, idx:[0], py:"kànshū", ru:"читать книгу"},
     {w:"看病", h:2, idx:[0], py:"kànbìng", ru:"обратиться к врачу"},
+    {w:"看起来", h:3, idx:[0], py:"kàn qǐlai", ru:"выглядеть"},
+    {w:"看法", h:4, idx:[0], py:"kànfǎ", ru:"точка зрения"},
   ]},
   { c:"说", p:"shuō", m:"говорить", type:"chr", words:[
     {w:"说", h:1, idx:[0], py:"shuō", ru:"говорить"},
     {w:"说话", h:1, idx:[0], py:"shuōhuà", ru:"разговаривать"},
     {w:"说明", h:3, idx:[0], py:"shuōmíng", ru:"объяснять, инструкция"},
     {w:"听说", h:2, idx:[1], py:"tīngshuō", ru:"слышать, говорят"},
+    {w:"小说", h:3, idx:[1], py:"xiǎoshuō", ru:"роман, повесть"},
+    {w:"说不定", h:4, idx:[0], py:"shuōbudìng", ru:"возможно"},
   ]},
   { c:"知", p:"zhī", m:"знать", type:"chr", words:[
     {w:"知道", h:1, idx:[0], py:"zhīdào", ru:"знать"},
@@ -807,19 +1097,24 @@ const CHARS = [
     {w:"想到", h:2, idx:[0], py:"xiǎngdào", ru:"подумать, прийти в голову"},
     {w:"思想", h:3, idx:[1], py:"sīxiǎng", ru:"мысль, мышление"},
     {w:"想法", h:3, idx:[0], py:"xiǎngfǎ", ru:"идея, точка зрения"},
+    {w:"理想", h:4, idx:[1], py:"lǐxiǎng", ru:"идеал, мечта"},
+    {w:"梦想", h:4, idx:[1], py:"mèngxiǎng", ru:"мечта"},
   ]},
   { c:"有", p:"yǒu", m:"иметь · есть", type:"chr", words:[
     {w:"有", h:1, idx:[0], py:"yǒu", ru:"иметь, есть"},
     {w:"有意思", h:1, idx:[0], py:"yǒu yìsi", ru:"интересный"},
     {w:"没有", h:1, idx:[1], py:"méiyǒu", ru:"не иметь, нет"},
     {w:"所有", h:3, idx:[1], py:"suǒyǒu", ru:"все, все (без исключения)"},
-    {w:"有名", h:2, idx:[0], py:"yǒumíng", ru:"знаменитый"},
+    {w:"有名", h:3, idx:[0], py:"yǒumíng", ru:"знаменитый"},
+    {w:"有点儿", h:2, idx:[0], py:"yǒudiǎnr", ru:"немного"},
+    {w:"有用", h:3, idx:[0], py:"yǒuyòng", ru:"полезный"},
   ]},
   { c:"没", p:"méi", m:"не · нет", type:"chr", words:[
     {w:"没", h:1, idx:[0], py:"méi", ru:"не, не иметь"},
     {w:"没有", h:1, idx:[0], py:"méiyǒu", ru:"не иметь, нет"},
     {w:"没关系", h:1, idx:[0], py:"méi guānxi", ru:"ничего страшного"},
     {w:"没事", h:2, idx:[0], py:"méishì", ru:"всё в порядке"},
+    {w:"没什么", h:2, idx:[0], py:"méi shénme", ru:"ничего страшного"},
   ]},
   { c:"不", p:"bù", m:"не · нет", type:"chr", words:[
     {w:"不", h:1, idx:[0], py:"bù", ru:"не, нет"},
@@ -827,18 +1122,25 @@ const CHARS = [
     {w:"不客气", h:1, idx:[0], py:"bú kèqi", ru:"не за что"},
     {w:"不但", h:3, idx:[0], py:"búdàn", ru:"не только"},
     {w:"不一定", h:3, idx:[0], py:"bù yīdìng", ru:"необязательно"},
+    {w:"不错", h:2, idx:[0], py:"búcuò", ru:"неплохо"},
+    {w:"不用", h:2, idx:[0], py:"búyòng", ru:"не нужно"},
+    {w:"不然", h:4, idx:[0], py:"bùrán", ru:"иначе, а то"},
   ]},
   { c:"高", p:"gāo", m:"высокий", type:"chr", words:[
     {w:"高", h:1, idx:[0], py:"gāo", ru:"высокий"},
     {w:"高兴", h:1, idx:[0], py:"gāoxìng", ru:"радостный"},
     {w:"高中", h:3, idx:[0], py:"gāozhōng", ru:"старшая школа"},
     {w:"高速", h:3, idx:[0], py:"gāosù", ru:"высокоскоростной"},
+    {w:"高级", h:4, idx:[0], py:"gāojí", ru:"высокого уровня"},
+    {w:"提高", h:3, idx:[1], py:"tígāo", ru:"повышать"},
   ]},
   { c:"长", p:"cháng", m:"длинный · расти", type:"chr", words:[
     {w:"长", h:2, idx:[0], py:"cháng", ru:"длинный"},
     {w:"长大", h:2, idx:[0], py:"zhǎngdà", ru:"вырасти"},
     {w:"长城", h:3, idx:[0], py:"Chángchéng", ru:"Великая стена"},
     {w:"成长", h:3, idx:[1], py:"chéngzhǎng", ru:"расти, развиваться"},
+    {w:"长期", h:4, idx:[0], py:"chángqī", ru:"долгосрочный"},
+    {w:"校长", h:4, idx:[1], py:"xiàozhǎng", ru:"директор школы"},
   ]},
   { c:"开", p:"kāi", m:"открывать · начинать", type:"chr", words:[
     {w:"开", h:1, idx:[0], py:"kāi", ru:"открывать, включать"},
@@ -846,6 +1148,8 @@ const CHARS = [
     {w:"开心", h:2, idx:[0], py:"kāixīn", ru:"радостный"},
     {w:"开水", h:1, idx:[0], py:"kāishuǐ", ru:"кипячёная вода"},
     {w:"开车", h:2, idx:[0], py:"kāichē", ru:"водить машину"},
+    {w:"打开", h:2, idx:[1], py:"dǎkāi", ru:"открыть"},
+    {w:"开放", h:4, idx:[0], py:"kāifàng", ru:"открытый; открывать (для доступа)"},
   ]},
   { c:"走", p:"zǒu", m:"идти, уходить", type:"chr", words:[
     {w:"走", h:1, idx:[0], py:"zǒu", ru:"идти, уходить"},
@@ -858,12 +1162,8 @@ const CHARS = [
     {w:"好吃", h:1, idx:[1], py:"hǎochī", ru:"вкусный"},
     {w:"吃饭", h:1, idx:[0], py:"chīfàn", ru:"есть, принимать пищу"},
     {w:"吃药", h:2, idx:[0], py:"chīyào", ru:"принимать лекарство"},
-  ]},
-  { c:"时", p:"shí", m:"время", type:"chr", words:[
-    {w:"时间", h:1, idx:[0], py:"shíjiān", ru:"время"},
-    {w:"时候", h:1, idx:[0], py:"shíhou", ru:"момент, время"},
-    {w:"同时", h:3, idx:[1], py:"tóngshí", ru:"одновременно"},
-    {w:"及时", h:3, idx:[1], py:"jíshí", ru:"своевременно"},
+    {w:"吃惊", h:3, idx:[0], py:"chījīng", ru:"удивляться"},
+    {w:"小吃", h:4, idx:[1], py:"xiǎochī", ru:"закуска, уличная еда"},
   ]},
 ];
 
@@ -878,6 +1178,12 @@ document.getElementById('badgeChar').textContent = CHARS.length + ' иерогл
 
 let activeGid = ALL[0].gid;
 let activeTab = 'rad';
+let activeLevel = 'all';
+
+function wordsForLevel(hub){
+  if(activeLevel==='all') return hub.words;
+  return hub.words.filter(w=>String(w.h)===String(activeLevel));
+}
 
 const mapArea   = document.getElementById('mapArea');
 const linksSvg  = document.getElementById('links');
@@ -911,6 +1217,18 @@ function buildLists(){
     chip.addEventListener('click',()=>selectHub('c'+i));
     document.getElementById('listChr').appendChild(chip);
   });
+  updateChipCounts();
+}
+
+function updateChipCounts(){
+  document.querySelectorAll('.hub-chip').forEach(chip=>{
+    const hub=ALL.find(h=>h.gid===chip.dataset.gid);
+    if(!hub) return;
+    const cnt=wordsForLevel(hub).length;
+    const cntEl=chip.querySelector('.cnt');
+    if(cntEl) cntEl.textContent=cnt+' сл.';
+    chip.style.display = cnt===0 ? 'none' : '';
+  });
 }
 
 function switchTab(tab){
@@ -935,12 +1253,18 @@ function hanziHL(word,idxArr){
 
 function render(hub){
   [...mapArea.querySelectorAll('.node')].forEach(n=>n.remove());
+  const oldFlow=mapArea.querySelector('.mindmap-flow'); if(oldFlow) oldFlow.remove();
   linksSvg.innerHTML='';
+  mapArea.style.minHeight='';
+
+  const isRad=hub.type==='rad';
+  const words=wordsForLevel(hub);
+  const n=words.length;
 
   const rect=mapArea.getBoundingClientRect();
   const W=rect.width||700, H=rect.height||520;
+  const isMobile=W<=520;
   const cx=W/2, cy=H/2;
-  const isRad=hub.type==='rad';
 
   const fullChar=hub.full||hub.c;
   meaningEl.textContent=`${fullChar}  ${hub.p} — ${hub.m}`;
@@ -955,45 +1279,113 @@ function render(hub){
   infoType.textContent=isRad?'ключ / радикал':'иероглиф';
   infoType.className='info-type '+(isRad?'t-rad':'t-char');
 
-  const center=document.createElement('div');
-  center.className='node center-node '+(isRad?'is-rad':'is-char');
-  center.style.left=cx+'px'; center.style.top=cy+'px';
-  center.innerHTML=`<div class="c hanzi">${hub.c}</div><div class="p">${hub.p}</div>`+
-    (isRad?`<div class="type-lbl">ключ</div>`:'');
-  mapArea.appendChild(center);
+  if(n===0){
+    const center0=document.createElement('div');
+    center0.className='node center-node '+(isRad?'is-rad':'is-char');
+    center0.style.left=cx+'px'; center0.style.top=cy+'px';
+    center0.innerHTML=`<div class="c hanzi">${hub.c}</div><div class="p">${hub.p}</div>`+
+      (isRad?`<div class="type-lbl">ключ</div>`:'');
+    mapArea.appendChild(center0);
+    const empty=document.createElement('div');
+    empty.className='node';
+    empty.style.left=cx+'px'; empty.style.top=(cy+(isRad?110:100))+'px';
+    empty.style.transform='translate(-50%,-50%)';
+    empty.style.animation='none'; empty.style.opacity='1';
+    empty.style.maxWidth='220px'; empty.style.textAlign='center';
+    empty.style.fontSize='13px'; empty.style.color='var(--muted)';
+    empty.style.fontStyle='italic';
+    empty.textContent='Нет слов уровня HSK'+activeLevel+' для этого узла';
+    mapArea.appendChild(empty);
+    return;
+  }
 
-  const n=hub.words.length;
-  const baseR=Math.min(W,H)*0.35;
-  const R=n<=3?baseR*0.88:baseR;
+  // Will the classic radial circle have room for every word without overlap?
+  const nodeW = isMobile ? 118 : 148;
+  const gap = isMobile ? 14 : 18;
+  const baseR = Math.min(W,H)*0.35;
+  const R = n<=3 ? baseR*0.88 : baseR;
+  const fitsRing = (2*Math.PI*R)/n >= (nodeW+gap);
 
-  const defs=document.createElementNS('http://www.w3.org/2000/svg','defs');
-  const gc=isRad?'#2d5fa6':'#930500';
-  const ge=isRad?'#95BBEA':'#95BBEA';
-  defs.innerHTML=`<linearGradient id="thread" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="${gc}" stop-opacity="0.85"/>
-    <stop offset="100%" stop-color="${ge}" stop-opacity="0.85"/>
-  </linearGradient>`;
-  linksSvg.appendChild(defs);
+  if(fitsRing){
+    // ── Classic radial "spider" layout (unchanged) ──────────────
+    const center=document.createElement('div');
+    center.className='node center-node '+(isRad?'is-rad':'is-char');
+    center.style.left=cx+'px'; center.style.top=cy+'px';
+    center.innerHTML=`<div class="c hanzi">${hub.c}</div><div class="p">${hub.p}</div>`+
+      (isRad?`<div class="type-lbl">ключ</div>`:'');
+    mapArea.appendChild(center);
 
-  hub.words.forEach((wd,k)=>{
-    const ang=(-90+k*(360/n))*Math.PI/180;
-    const x=cx+R*Math.cos(ang), y=cy+R*Math.sin(ang);
-    const line=document.createElementNS('http://www.w3.org/2000/svg','line');
-    line.setAttribute('x1',cx);line.setAttribute('y1',cy);
-    line.setAttribute('x2',x);line.setAttribute('y2',y);
-    line.setAttribute('stroke','url(#thread)');line.setAttribute('stroke-width','2');
-    linksSvg.appendChild(line);
-    const node=document.createElement('div');
-    node.className='node word-node';
-    node.style.left=x+'px';node.style.top=y+'px';
-    node.style.animationDelay=(0.06*k+0.05)+'s';
-    const hsk=wd.h?`<span class="hsk-tag hsk${wd.h}">HSK${wd.h}</span>`:'';
-    node.innerHTML=`<div class="w hanzi">${hanziHL(wd.w,wd.idx)}</div>`+
-                   `<div class="py">${wd.py}</div>`+
-                   `<div class="ru">${wd.ru}</div>`+hsk;
-    mapArea.appendChild(node);
-  });
+    const defs=document.createElementNS('http://www.w3.org/2000/svg','defs');
+    const gc=isRad?'#2d5fa6':'#930500';
+    const ge=isRad?'#95BBEA':'#95BBEA';
+    defs.innerHTML=`<linearGradient id="thread" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${gc}" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="${ge}" stop-opacity="0.85"/>
+    </linearGradient>`;
+    linksSvg.appendChild(defs);
+
+    words.forEach((wd,k)=>{
+      const ang=(-90+k*(360/n))*Math.PI/180;
+      const x=cx+R*Math.cos(ang), y=cy+R*Math.sin(ang);
+      const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1',cx);line.setAttribute('y1',cy);
+      line.setAttribute('x2',x);line.setAttribute('y2',y);
+      line.setAttribute('stroke','url(#thread)');line.setAttribute('stroke-width','2');
+      linksSvg.appendChild(line);
+      const node=document.createElement('div');
+      node.className='node word-node';
+      node.style.left=x+'px';node.style.top=y+'px';
+      node.style.animationDelay=(0.06*k+0.05)+'s';
+      const hsk=wd.h?`<span class="hsk-tag hsk${wd.h}">HSK${wd.h}</span>`:'';
+      node.innerHTML=`<div class="w hanzi">${hanziHL(wd.w,wd.idx)}</div>`+
+                     `<div class="py">${wd.py}</div>`+
+                     `<div class="ru">${wd.ru}</div>`+hsk;
+      mapArea.appendChild(node);
+    });
+  } else {
+    // ── Busy node: switch to a wrapping grid so cards never overlap ──
+    const flow=document.createElement('div');
+    flow.className='mindmap-flow';
+
+    const center=document.createElement('div');
+    center.className='center-flow '+(isRad?'is-rad':'is-char');
+    center.innerHTML=`<div class="c hanzi">${hub.c}</div><div class="p">${hub.p}</div>`+
+      (isRad?`<div class="type-lbl">ключ</div>`:'');
+    flow.appendChild(center);
+
+    const grid=document.createElement('div');
+    grid.className='word-grid';
+    words.forEach((wd,k)=>{
+      const card=document.createElement('div');
+      card.className='word-card';
+      card.style.animationDelay=(0.025*k)+'s';
+      const hsk=wd.h?`<span class="hsk-tag hsk${wd.h}">HSK${wd.h}</span>`:'';
+      card.innerHTML=`<div class="w hanzi">${hanziHL(wd.w,wd.idx)}</div>`+
+                     `<div class="py">${wd.py}</div>`+
+                     `<div class="ru">${wd.ru}</div>`+hsk;
+      grid.appendChild(card);
+    });
+    flow.appendChild(grid);
+    mapArea.appendChild(flow);
+  }
 }
+
+document.querySelectorAll('.lf-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    activeLevel=btn.dataset.level;
+    document.querySelectorAll('.lf-btn').forEach(b=>b.classList.toggle('active', b===btn));
+    updateChipCounts();
+
+    const currentHub=ALL.find(h=>h.gid===activeGid);
+    if(currentHub && wordsForLevel(currentHub).length===0){
+      const panelId = activeTab==='rad' ? 'listRad' : 'listChr';
+      let nextChip = document.querySelector('#'+panelId+' .hub-chip:not([style*="display: none"])');
+      if(!nextChip) nextChip = document.querySelector('.hub-chip:not([style*="display: none"])');
+      if(nextChip){ selectHub(nextChip.dataset.gid); return; }
+    }
+    if(currentHub) render(currentHub);
+  });
+});
 
 buildLists();
 render(ALL[0]);
